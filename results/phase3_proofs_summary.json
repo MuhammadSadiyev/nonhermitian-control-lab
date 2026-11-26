@@ -1,0 +1,356 @@
+{
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "proof_31_lyapunov": {
+    "N_3_cyclic_graph": {
+      "v2_sos_residual": "0",
+      "dv2_dt_residual": "0",
+      "passed": true
+    },
+    "N_4_cyclic_graph": {
+      "v2_sos_residual": "0",
+      "dv2_dt_residual": "0",
+      "passed": true
+    }
+  },
+  "proof_32_sharpness": {
+    "boundary_factorization_residual": "0",
+    "g_crit_sq_formula": "m * Omega0_sq / (4 * r * (r - 1) * sin(q)^2)",
+    "numerical_stable_below": 20,
+    "numerical_unstable_above": 20,
+    "passed": true
+  },
+  "proof_33_isolation": {
+    "n3_cofactor_ratio_residual": "0",
+    "dR_dg_at_gopt": "0",
+    "dR_dk_at_gopt": "0",
+    "arsinh_bound_residual": "0",
+    "passed": true
+  },
+  "hunt_34_adversarial": {
+    "by_case": {
+      "OBC": {
+        "N_3": {
+          "uniform_exact_boundary": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 0,
+            "n_unstable_gt_1e-10": 0,
+            "worst_max_re": -0.00033621262167674346
+          },
+          "uniform_interior_999": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 0,
+            "n_unstable_gt_1e-10": 0,
+            "worst_max_re": -0.0004544434854155545
+          },
+          "local_damping_matched": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 0,
+            "n_unstable_gt_1e-10": 0,
+            "worst_max_re": -0.0096809927196713
+          },
+          "bond_local_skew": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 58,
+            "n_unstable_gt_1e-10": 58,
+            "worst_max_re": 0.36653971127290774
+          },
+          "site_local_G_Gamma": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 676,
+            "n_unstable_gt_1e-10": 676,
+            "worst_max_re": 3.2541868055630747
+          }
+        },
+        "N_4": {
+          "uniform_exact_boundary": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 0,
+            "n_unstable_gt_1e-10": 0,
+            "worst_max_re": -0.00010039837922188197
+          },
+          "uniform_interior_999": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 0,
+            "n_unstable_gt_1e-10": 0,
+            "worst_max_re": -0.00010215693459945433
+          },
+          "local_damping_matched": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 0,
+            "n_unstable_gt_1e-10": 0,
+            "worst_max_re": -0.011301789747819955
+          },
+          "bond_local_skew": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 154,
+            "n_unstable_gt_1e-10": 154,
+            "worst_max_re": 2.0509775606742764
+          },
+          "site_local_G_Gamma": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 911,
+            "n_unstable_gt_1e-10": 911,
+            "worst_max_re": 2.1904492324648865
+          }
+        },
+        "N_8": {
+          "uniform_exact_boundary": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 0,
+            "n_unstable_gt_1e-10": 0,
+            "worst_max_re": -0.00038900727261951314
+          },
+          "uniform_interior_999": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 0,
+            "n_unstable_gt_1e-10": 0,
+            "worst_max_re": -0.00039874950845918914
+          },
+          "local_damping_matched": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 0,
+            "n_unstable_gt_1e-10": 0,
+            "worst_max_re": -0.009480491301718049
+          },
+          "bond_local_skew": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 312,
+            "n_unstable_gt_1e-10": 312,
+            "worst_max_re": 1.7107428757964276
+          },
+          "site_local_G_Gamma": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 1567,
+            "n_unstable_gt_1e-10": 1567,
+            "worst_max_re": 2.0130319523316347
+          }
+        },
+        "N_20": {
+          "uniform_exact_boundary": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 0,
+            "n_unstable_gt_1e-10": 0,
+            "worst_max_re": -0.00026824322030662536
+          },
+          "uniform_interior_999": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 0,
+            "n_unstable_gt_1e-10": 0,
+            "worst_max_re": -0.0002707065710420411
+          },
+          "local_damping_matched": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 0,
+            "n_unstable_gt_1e-10": 0,
+            "worst_max_re": -0.011968245654629008
+          },
+          "bond_local_skew": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 852,
+            "n_unstable_gt_1e-10": 852,
+            "worst_max_re": 2.5414113289321487
+          },
+          "site_local_G_Gamma": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 2915,
+            "n_unstable_gt_1e-10": 2915,
+            "worst_max_re": 3.5069197150606937
+          }
+        }
+      },
+      "PBC": {
+        "N_3": {
+          "uniform_exact_boundary": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 0,
+            "n_unstable_gt_1e-10": 0,
+            "worst_max_re": -0.0002390132749602605
+          },
+          "uniform_interior_999": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 0,
+            "n_unstable_gt_1e-10": 0,
+            "worst_max_re": -0.00025712227253281097
+          },
+          "local_damping_matched": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 0,
+            "n_unstable_gt_1e-10": 0,
+            "worst_max_re": -0.00831008364419452
+          },
+          "bond_local_skew": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 820,
+            "n_unstable_gt_1e-10": 820,
+            "worst_max_re": 1.2799381011930042
+          },
+          "site_local_G_Gamma": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 1538,
+            "n_unstable_gt_1e-10": 1538,
+            "worst_max_re": 2.8434580840787236
+          }
+        },
+        "N_4": {
+          "uniform_exact_boundary": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 0,
+            "n_unstable_gt_1e-10": 0,
+            "worst_max_re": -0.0006876202616700103
+          },
+          "uniform_interior_999": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 0,
+            "n_unstable_gt_1e-10": 0,
+            "worst_max_re": -0.0006885710566968785
+          },
+          "local_damping_matched": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 0,
+            "n_unstable_gt_1e-10": 0,
+            "worst_max_re": -0.01710267217115155
+          },
+          "bond_local_skew": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 744,
+            "n_unstable_gt_1e-10": 744,
+            "worst_max_re": 15.70365918196457
+          },
+          "site_local_G_Gamma": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 1214,
+            "n_unstable_gt_1e-10": 1214,
+            "worst_max_re": 2.560329899116753
+          }
+        },
+        "N_8": {
+          "uniform_exact_boundary": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 0,
+            "n_unstable_gt_1e-10": 0,
+            "worst_max_re": -0.0005381668537353501
+          },
+          "uniform_interior_999": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 0,
+            "n_unstable_gt_1e-10": 0,
+            "worst_max_re": -0.000605737473502403
+          },
+          "local_damping_matched": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 0,
+            "n_unstable_gt_1e-10": 0,
+            "worst_max_re": -0.022858677450030056
+          },
+          "bond_local_skew": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 532,
+            "n_unstable_gt_1e-10": 532,
+            "worst_max_re": 4.283274455955236
+          },
+          "site_local_G_Gamma": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 1518,
+            "n_unstable_gt_1e-10": 1518,
+            "worst_max_re": 2.1315022070242584
+          }
+        },
+        "N_20": {
+          "uniform_exact_boundary": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 0,
+            "n_unstable_gt_1e-10": 0,
+            "worst_max_re": -0.0006672425846511769
+          },
+          "uniform_interior_999": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 0,
+            "n_unstable_gt_1e-10": 0,
+            "worst_max_re": -0.0006692068470375131
+          },
+          "local_damping_matched": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 0,
+            "n_unstable_gt_1e-10": 0,
+            "worst_max_re": -0.023652727072451803
+          },
+          "bond_local_skew": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 891,
+            "n_unstable_gt_1e-10": 891,
+            "worst_max_re": 1.8770758026592091
+          },
+          "site_local_G_Gamma": {
+            "n_total": 5000,
+            "n_unstable_gt_0": 2815,
+            "n_unstable_gt_1e-10": 2815,
+            "worst_max_re": 2.332646490195614
+          }
+        }
+      }
+    },
+    "minimal_counterexamples": {
+      "bond_local_skew": {
+        "bc": "OBC",
+        "N": 3,
+        "max_re": 0.36653971127290774,
+        "m": [
+          0.11521221912888553,
+          0.16373034158288396,
+          0.08615592228198483
+        ],
+        "c": [
+          0.04224114730497963,
+          1.0666345488262958,
+          0.6134288197383565
+        ],
+        "k0": [
+          0.027749982674389603,
+          0.06404589986205,
+          0.12297031912360955
+        ],
+        "k": [
+          7.4640425776970885,
+          1.0309934526024587,
+          0.0
+        ],
+        "g": [
+          8.707573153818059,
+          7.379601204274748,
+          0.0
+        ]
+      },
+      "site_local_G_Gamma": {
+        "bc": "OBC",
+        "N": 3,
+        "max_re": 3.2541868055630747,
+        "m": [
+          9.213751794539176,
+          0.050355093938106825,
+          0.7526703211649355
+        ],
+        "c": [
+          0.8367619031709221,
+          1.2739745534972668,
+          0.374062186391616
+        ],
+        "k0": [
+          0.2825783480242294,
+          0.04589640841812884,
+          0.0934780215144453
+        ],
+        "k": [
+          2.318123343351286,
+          15.864431831473205,
+          0.0
+        ],
+        "g": [
+          0.5379828564832505,
+          1.5802507437573405,
+          0.0
+        ]
+      }
+    }
+  },
+  "runtime_s": 23.19506449997425
+}

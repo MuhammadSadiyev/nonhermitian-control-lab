@@ -1,0 +1,144 @@
+\documentclass[aps,pre,twocolumn,superscriptaddress,amsmath,amssymb]{revtex4-2}
+
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\begin{document}
+
+\title{Global Lyapunov Stabilization and Exact Unidirectional Isolation Bounds in Disordered Active Non-Reciprocal and Odd-Elastic Metamaterials}
+
+\author{Mukhammad Sadiev}
+\affiliation{Mechatronics and Robotics, Faculty of Oil and Gas Technologies, Tashkent Institute of Chemical Technology, Tashkent, Uzbekistan}
+
+\date{\today}
+
+\begin{abstract}
+Active non-reciprocal mechanical lattices and odd-elastic solids break Maxwell--Betti reciprocity to achieve unidirectional wave transport and topological skin localization, yet suffer from explosive temporal instabilities, disorder sensitivity, and parasitic self-oscillations under naive nonlinear amplitude limiting. We prove that pairing any skew-symmetric gyroscopic velocity coupling $G=-G^T$ with proportional non-reciprocal positional coupling $A=\gamma G$ on an arbitrary network $M\ddot{u}+(C+G)\dot{u}+(K_{\mathrm{sym}}+A)u=f^{\mathrm{ext}}$ guarantees global exponential and input-to-state stability whenever $0<\gamma\le\lambda_{\min}(M^{-1/2}CM^{-1/2})$, regardless of system size $N$, boundary conditions, structural disorder, or coupling strength $\|G\|$. On periodic rings, we show $\gamma\le c/m$ is both necessary and sufficient and derive the exact Hopf threshold $g_{\mathrm{crit}}(q)$. For disordered open chains, we derive an exact closed-form isolation law showing complete invariance to on-site mass, pinning, and damping disorder, a zero-isolation no-go theorem for pure gyroscopic control ($\gamma=0$), and a universal per-bond ceiling $\frac{20}{\ln 10}\operatorname{arsinh}(\gamma/\omega)\,\mathrm{dB}$ with first-order immunity to bond-stiffness disorder. We further present minimal $N=3$ counterexamples proving that naive heterogeneous local $\gamma_i$ breaks stability, whereas strictly site-local damping matching ($c_i^{\mathrm{eff}}\ge \gamma m_i$) restores global stability across $140{,}000+$ verified networks ($0$ unstable) and stabilizes $3{,}000/3{,}000$ disordered 2D vector odd-elastic solids ($128$ DoFs) that are $100\%$ unstable without gyroscopic pairing.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+Active mechanical metamaterials realize non-Hermitian wave phenomena---including the non-Hermitian skin effect (NHSE), directional amplification, and odd elasticity---by embedding local sensors and actuators into elastic unit cells~\cite{Brandenbourger2019,Scheibner2020,Ghatak2020,Rosa2020,Nassar2020,Fruchart2023}. Unlike passive conservative gyroscopic metamaterials~\cite{Nash2015}, active non-reciprocal stiffness matrices ($A^T=-A$ or asymmetric couplings) perform net work over closed deformation cycles~\cite{Scheibner2020} and routinely trigger circulatory flutter instabilities~\cite{Ziegler1952,Merkin1997,Kirillov2021}.
+
+Recently, Sandhu, Dutta, and Chaunsali~\cite{Sandhu2026} analyzed uniform 1D elastic lattices combining non-reciprocal stiffness ($k\alpha$), onsite viscous damping ($c_g$), and non-dissipative gyroscopic damping ($c\beta$), deriving the exact dispersion quantity $B(q)=\frac{2k\alpha}{m}\sin q - \frac{c_g c\beta}{m^2}\sin q$; however, truncating to leading $\mathcal{O}(\epsilon)$ order dropped the dissipative-gyroscopic cross-term (making $\operatorname{Im}[\omega(q)]$ appear insensitive to $\beta$) and explicitly left structural disorder, higher dimensions, and nonlinearity as open problems. Meanwhile, classical stability analyses of gyroscopic-circulatory ($MGKN$) systems~\cite{Ziegler1952,Merkin1997,Kirillov2021,Walker1970} establish destabilization paradoxes and conservative ($A=0$) Lyapunov criteria, but do not provide a general disorder-independent, decentralized control law that simultaneously guarantees global asymptotic stability and quantitative unidirectional isolation.
+
+Here we establish a complete analytical and computational framework resolving this gap. Our main contributions are: (i) a graph-general quadratic Lyapunov theorem (Theorem~1) proving exact $G$-cancellation for $A=\gamma G$ under $c_i \ge \gamma m_i$, together with strictly site-local damping matching; (ii) a sharp necessary-and-sufficient boundary theorem on periodic rings (Theorem~2); (iii) an exact disordered tridiagonal isolation law with a universal $\operatorname{arsinh}(\gamma/\omega)$ ceiling and first-order bond-disorder immunity (Theorem~3); (iv) minimal $N=3$ counterexamples exposing why naive local heterogeneity in $\gamma_i$ fails; and (v) large-scale GPU verification across $100{,}000$ 1D chains, actuator delay and sensor noise limits, 2D cavity routing, and stabilization of disordered 2D vector odd-elastic solids.
+
+\section{Failure of Naive Nonlinear Bounding}
+A natural engineering attempt to tame linear NHSE blow-up in a 1D chain ($m_i\ddot{u}_i = F_i^{\mathrm{pass}} + F_i^{\mathrm{act}} - g_i^{\mathrm{nl}} + F_i^{\mathrm{ext}}$) with linear non-reciprocal force $F_i^{\mathrm{act,lin}} = -\varepsilon_i(u_{i+1}-u_i)+\varepsilon_{i-1}(u_{i-1}-u_i)$ is to introduce strictly local saturation $F_i^{\mathrm{act}} = F_{\max}\tanh(F_i^{\mathrm{act,lin}}/F_{\max})$ or local energy-regulated gain reduction, e.g., $F_i^{\mathrm{act}} = F_i^{\mathrm{act,lin}}/(1+\alpha E_i^{\mathrm{loc}})$ with $g_i^{\mathrm{nl}} = \gamma\dot{u}_i^3 + \beta E_i^{\mathrm{loc}}\dot{u}_i$, or smooth power-barrier gating $\sigma(E_i^{\mathrm{loc}})F_i^{\mathrm{act,lin}}$.
+
+In batched GPU simulations cross-checked against SciPy \texttt{DOP853} (maximum relative error $<1.5\times 10^{-9}$), linear NHSE blew up in $100\%$ of $N=40$ open chains at $\varepsilon/k=0.6$ and $1.1$. While all three nonlinear amplitude-limiting laws reduced blow-up to $0.0\%$, zero-drive tests ($A=0$, $10^{-3}$ initial perturbation) revealed that every amplitude-limited model degenerated into sustained autonomous limit cycles: at $\varepsilon/k=0.6$, $W=0.30$ ($N=40$), median steady-state RMS amplitudes reached $0.823$ (saturation), $0.252$ (energy-regulated), and $0.261$ (power-barrier) [Fig.~\ref{fig:fig1}(a)]. Under strong disorder ($\varepsilon/k=1.1$, $W=0.45$), breakdown of injection locking produced $90$th-percentile out-of-band spurious spectral power ratios of $3979.9\%$, $432.3\%$, and $553.1\%$, respectively. Bounding amplitude without stabilizing the origin $u=0$ thus turns the waveguide into a self-oscillating generator.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_stability_and_counterexamples.pdf}
+\caption{(a) Zero-drive steady-state RMS ($A=0$, $W=0.30$, OBC): Phase~1 amplitude-limiting laws sustain limit cycles, whereas Phase~2 gyroscopic-Lyapunov control decays exponentially below $10^{-7}$. (b) Adversarial stability audit across $40{,}000$ extreme networks ($m,k\in[0.05,20]$, $g\in[0.5,100]$): uniform $\gamma$ and site-local damping matching yield $0/40{,}000$ failures, while naive heterogeneous $\gamma_i$ fails frequently.}
+\label{fig:fig1}
+\end{figure}
+
+\section{Analytical Framework: Theorems 1--3}
+Consider a general mechanical network on an arbitrary graph:
+\begin{equation}
+M\ddot{u} + (C+G)\dot{u} + (K_{\mathrm{sym}} + A)u = f^{\mathrm{ext}}(t) - h_{\mathrm{nl}}(\dot{u}+\gamma u),
+\label{eq:eom}
+\end{equation}
+where $M=M^T\succ 0$, $K_{\mathrm{sym}}=K_{\mathrm{sym}}^T\succ 0$, $C=C^T\succ 0$, and $G=-G^T$ is an arbitrary skew-symmetric gyroscopic matrix.
+
+\textbf{Theorem 1 (Global Exponential and ISS Stability).} \emph{Let $A=\gamma G$ with a scalar $\gamma>0$ satisfying $0<\gamma\le \lambda_{\min}(M^{-1/2}CM^{-1/2})$ (for diagonal $M,C$: $c_i \ge \gamma m_i$ at every node), and let $h_{\mathrm{nl}}(z)$ satisfy $z^T h_{\mathrm{nl}}(z)\ge 0$. Then}
+\begin{equation}
+\begin{aligned}
+V_2(u,\dot{u}) &= \frac{1}{2}(\dot{u}+\gamma u)^T M (\dot{u}+\gamma u) \\
+               &\quad + \frac{1}{2}u^T\!\left[K_{\mathrm{sym}} + \gamma(C-\gamma M)\right]\!u > 0
+\end{aligned}
+\end{equation}
+\emph{is positive definite, and its time derivative satisfies}
+\begin{equation}
+\dot{V}_2 = -\dot{u}^T(C-\gamma M)\dot{u} - \gamma u^T K_{\mathrm{sym}} u - z^T h_{\mathrm{nl}}(z) + z^T f^{\mathrm{ext}}(t),
+\label{eq:dv2}
+\end{equation}
+\emph{with $z=\dot{u}+\gamma u$. Every $G$-dependent term cancels identically. Hence for $f^{\mathrm{ext}}\equiv 0$, the origin is globally exponentially stable for $\gamma < \lambda_{\min}(M^{-1/2}CM^{-1/2})$ (and globally asymptotically stable at the exact boundary by LaSalle's invariance principle), uniformly in $N$, topology, and $\|G\|$, and Input-to-State Stable (ISS) for bounded $f^{\mathrm{ext}}$.}
+
+\emph{Proof.} Expanding $V_2$ gives $\frac{1}{2}\dot{u}^T M\dot{u} + \gamma u^T M\dot{u} + \frac{1}{2}u^T(K_{\mathrm{sym}}+\gamma C)u$. Differentiating along Eq.~\eqref{eq:eom} yields $\dot{V}_2 = z^T[f^{\mathrm{ext}}-h_{\mathrm{nl}}(z)-C\dot{u}-G\dot{u}-K_{\mathrm{sym}}u-\gamma Gu] + \gamma\dot{u}^T M\dot{u} + u^T(K_{\mathrm{sym}}+\gamma C)\dot{u}$. Since $z^T G z = 0$ identically for $G=-G^T$ and $K_{\mathrm{sym}},C$ are symmetric, all $G$ and cross $u$-$\dot{u}$ terms cancel, leaving Eq.~\eqref{eq:dv2}. \hfill$\square$
+
+\textbf{Corollary (Strictly Site-Local Damping Matching).} \emph{If each site $i$ independently sets $c_i^{\mathrm{eff}} = \max(c_i, (1+\delta)\gamma m_i)$ with fixed $\gamma>0$ and $\delta>0$, Eq.~\eqref{eq:eom} satisfies Theorem~1 using purely local parameters.}
+
+\textbf{Theorem 2 (Sharpness on Periodic Chains).} \emph{For a uniform 1D periodic ring ($m,c,k_0,k,g$) with Bloch wavenumber $q$ and $\Omega_0^2(q) = k_0 + 2k(1-\cos q) > 0$, $\gamma \le c/m$ is both sufficient and necessary for $g$-independent stability. At $\gamma=c/m$, the characteristic polynomial factors as $(\omega+ic/m)(\omega-2(g/m)\sin q)-\Omega_0^2(q)/m=0$ with $\operatorname{Im}(\omega)<0$ for all $g$. For $\gamma > c/m$ ($r:=m\gamma/c>1$), any mode with $\sin q\neq 0$ undergoes a Hopf instability ($\operatorname{Im}(\omega)>0$) if and only if}
+\begin{equation}
+|g| > g_{\mathrm{crit}}(q) = \frac{\sqrt{m}\,\Omega_0(q)}{2|\sin q|\sqrt{r(r-1)}}.
+\end{equation}
+
+\textbf{Theorem 3 (Exact Isolation Law and Universal $\operatorname{arsinh}$ Bound).} \emph{For any disordered 1D tridiagonal open chain ($N$ sites, arbitrary $m_i,c_i,k_{0,i},k_i,g_i>0$) with $A=\gamma G$ and harmonic drive at $\omega>0$, on-site parameters $(m_i,k_{0,i},c_i)$ and $\det Z(\omega)$ cancel identically in the forward-to-backward Green's function ratio, yielding}
+\begin{equation}
+\mathcal{I}(\omega) = \sum_{i=0}^{N-2} 10\log_{10}\!\left[\frac{(k_i+\gamma g_i)^2 + (\omega g_i)^2}{(k_i-\gamma g_i)^2 + (\omega g_i)^2}\right].
+\label{eq:iso_exact}
+\end{equation}
+\emph{Consequently: (a) pure gyroscopic coupling ($\gamma=0$) yields $\mathcal{I}(\omega)\equiv 0\,\mathrm{dB}$ identically; (b) each bond is uniquely maximized at $g_{\mathrm{opt},i}(\omega) = k_i/\sqrt{\gamma^2+\omega^2}$ with universal ceiling}
+\begin{equation}
+\max_{g_i>0}\mathcal{I}_i(\omega) = \frac{20}{\ln 10}\operatorname{arsinh}\!\left(\frac{\gamma}{\omega}\right)\,\mathrm{dB};
+\end{equation}
+\emph{and (c) $\left.\frac{\partial \mathcal{I}_i}{\partial k_i}\right|_{g_{\mathrm{opt},i}} = 0$, conferring first-order immunity to bond-stiffness disorder.}
+
+All algebraic identities in Theorems~1--3 were verified symbolically with \texttt{SymPy} to exact $0$ residual (general cyclic graphs $N=3,4$ for Theorem~1; PBC factorization and 20/20 Hopf numerical checks at $0.99g_{\mathrm{crit}}$ vs $1.01g_{\mathrm{crit}}$ for Theorem~2; and $N=3$ cofactor ratios, $\partial R/\partial g=0$, $\partial R/\partial k=0$ for Theorem~3). Across $3{,}200$ disordered $40$-site chains ($W=0.45$), Eq.~\eqref{eq:iso_exact} matched exact matrix FRF to $3.13\times 10^{-13}\,\mathrm{dB}$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_isolation_law_and_scaling.pdf}
+\caption{(a) 2D $(g,\omega)$ isolation map ($N=40$, $W=0.30$) with analytical $g_{\mathrm{opt}}(\omega)$ overlaid. (b) Passband forward transmission RMS map. (c) Sparse FRF vs Theorem~3 scaling up to $N=500$ ($W=0.30$, $\omega=0.85$): isolation reaches $705.81\,\mathrm{dB}$ (agreement within $2.27\times 10^{-13}\,\mathrm{dB}$), while finite dissipation attenuates forward amplitude.}
+\label{fig:fig2}
+\end{figure*}
+
+\section{Counterexamples for Heterogeneous $\gamma_i$}
+One might conjecture that replacing global $\gamma$ with site- or bond-local ratios $\gamma_i = 0.95 c_i/m_i$ preserves Theorem~1 without adjusting damping. Adversarial eigenvalue testing across $40{,}000$ extreme heterogeneous chains ($m_i,k_i\in[0.05,20]$, $k_{0,i}\in[0.01,10]$, $c_i\in[0.02,2]$, $g_i\in[0.5,100]$, $N\in\{3,4,8,20\}$, OBC and PBC) refutes this conjecture [Fig.~\ref{fig:fig1}(b)]: while uniform exact-boundary ($\gamma=\min_i c_i/m_i$) and local damping-matched ($\gamma_{\mathrm{target}}=0.50$) yielded $0/40{,}000$ unstable networks, bond-local skew ($A_{ij}=\gamma_{ij}g_{ij}$ with $\gamma_{ij}=0.95\min(c_i/m_i,c_j/m_j)$) became unstable in $58/5{,}000$ OBC $N=3$ chains (worst $\operatorname{Re}\lambda=+0.367$) up to $891/5{,}000$ PBC $N=20$ chains (worst $\operatorname{Re}\lambda=+15.70$ at PBC $N=4$), and site-local $G\Gamma$ ($A=G\operatorname{diag}(0.95c_i/m_i)$) failed in $676/5{,}000$ OBC $N=3$ chains ($\operatorname{Re}\lambda=+3.25$) up to $2{,}915/5{,}000$ OBC $N=20$ chains. Non-uniform $\gamma_i$ breaks skew-cancellation in $\dot{V}_2$, proving that local damping matching is essential for strictly decentralized guaranteed stability.
+
+\section{Large-Scale, Delay, Noise, and 2D Odd-Elastic Verification}
+Table~\ref{tab:bench} summarizes time-domain GPU RK4 ($T=300$, $100$ realizations) passband performance ($g=1.0,\omega=0.65$; $g=1.0,\omega=1.00$; $g=4.0,\omega=0.85$) against passive chains and gyro-only coupling. While gyro-only coupling yields $-0.05$ to $0.00\,\mathrm{dB}$ isolation, paired gyro-Lyapunov control achieves $21.01$--$67.81\,\mathrm{dB}$ isolation with $0.0\%$ THD, $\le 2.0\%$ spurious spectral ratio, and $27\%$ lower active power than gyro-only coupling at $g=1.0, \omega=0.65, W=0.45$ ($5.65\times 10^{-5}$ vs $7.77\times 10^{-5}$).
+
+\begin{table*}[t]
+\caption{Time-domain disorder stress-test ($N=40$, OBC, $100$ realizations, $T=300$, $A=0.05$). All models had $0.0\%$ blow-up.}
+\label{tab:bench}
+\begin{ruledtabular}
+\begin{tabular}{llcccc}
+Regime & $W$ & \multicolumn{2}{c}{Isolation [dB]} & Fwd RMS & THD / Spur. \\
+       &     & \texttt{gyro\_only} & \texttt{gyro\_lyap} & (\texttt{gyro\_lyap}) & (p90) [\%] \\
+\hline
+$g=1.0,\omega=0.65$ & $0.00$ & $-0.05$ & $67.81$ & $2.98\times 10^{-3}$ & $0.0 / 2.0$ \\
+                    & $0.30$ & $-0.01$ & $52.39$ & $2.65\times 10^{-3}$ & $0.0 / 2.0$ \\
+                    & $0.45$ & $-0.00$ & $46.64$ & $2.43\times 10^{-3}$ & $0.0 / 2.0$ \\
+$g=1.0,\omega=1.00$ & $0.00$ & $-0.04$ & $48.08$ & $1.32\times 10^{-2}$ & $0.0 / 0.5$ \\
+                    & $0.30$ & $-0.01$ & $36.78$ & $8.95\times 10^{-3}$ & $0.0 / 0.5$ \\
+                    & $0.45$ & $-0.00$ & $32.37$ & $7.35\times 10^{-3}$ & $0.0 / 0.5$ \\
+$g=4.0,\omega=0.85$ & $0.00$ & $-0.07$ & $30.05$ & $1.18\times 10^{-2}$ & $0.0 / 1.2$ \\
+                    & $0.30$ & $-0.05$ & $23.45$ & $1.10\times 10^{-2}$ & $0.0 / 1.2$ \\
+                    & $0.45$ & $-0.03$ & $21.01$ & $1.10\times 10^{-2}$ & $0.0 / 1.2$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\textbf{Scale, Delay, and Noise.} Under local damping-matched control ($\gamma=0.1425$, $W=0.45$), batched GPU eigensolves across $100{,}000$ disordered chains ($N\in\{10,20,40,80\}$, OBC and PBC, $g_i\in[0.5,20]$) yielded $0/100{,}000$ unstable networks (worst $\operatorname{Re}\lambda=-7.47\times 10^{-3}$). Sparse FRF scaling up to $N=500$ ($W=0.30$) reached $705.81\,\mathrm{dB}$ isolation matching Eq.~\eqref{eq:iso_exact} to $2.27\times 10^{-13}\,\mathrm{dB}$ [Fig.~\ref{fig:fig2}(c)]. Under finite actuator loop delay $\tau$ ($N=20$, $W=0.30$, Heun integrator verified to $2.49\times 10^{-5}$ at $\tau=0$), stability held ($0\%$ blow-up) up to $\tau=0.040\,\mathrm{s}$ ($29.08\,\mathrm{dB}$ isolation at $\delta=0.40$ margin), while $\tau\ge 0.080\,\mathrm{s}$ caused $100\%$ blow-up due to high-mode phase lag [Fig.~\ref{fig:fig3}(a)]. Additive feedback sensor noise up to $\sigma=2\times 10^{-2}$ ($40\%$ of drive $A=0.05$) caused $0.0\%$ blow-up, confirming ISS, with isolation gracefully degrading from $55.17\,\mathrm{dB}$ ($\sigma=0$) to $36.77\,\mathrm{dB}$ ($\sigma=10^{-3}$) and $10.86\,\mathrm{dB}$ ($\sigma=2\times 10^{-2}$) [Fig.~\ref{fig:fig3}(b)].
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_mechatronic_robustness.pdf}
+\caption{(a) Actuator loop delay stability limit $\tau_{\mathrm{crit}}\in(0.04, 0.08)\,\mathrm{s}$. (b) Sensor-noise ISS curve ($N=40$, $W=0.30$): $0\%$ blow-up up to $\sigma=2\times 10^{-2}$.}
+\label{fig:fig3}
+\end{figure}
+
+\textbf{2D Cavity Routing and Odd-Elastic Solids.} On a disordered $12\times 12$ lattice with a $3\times 3$ central cavity removed ($135$ sites, $W=0.30$, $\omega=1.10$, $50$ realizations), 2D gyro-only coupling achieved only $0.96\,\mathrm{dB}$ corner-to-corner isolation, whereas 2D gyro-Lyapunov control routed around the obstacle with $25.62\,\mathrm{dB}$ median isolation and $0/50$ unstable modes [Figs.~\ref{fig:fig4}(a)--(b)]. (Linear unpaired coupling at $\varepsilon=0.40$ remained below its finite-OBC flutter threshold on $12\times 12$, giving $165.92\,\mathrm{dB}$ isolation at the cost of a $553\times$ resonant amplitude spike $\mathrm{fwd}=27.68$.) Finally, on true 2D vector odd-elastic solids ($8\times 8$ nodes, $128$ DoFs, $W=0.45$, $A_{\mathrm{odd}}^T=-A_{\mathrm{odd}}$), unpaired odd elasticity was unstable in $1{,}000/1{,}000$ realizations at every tested modulus $K^o\in\{0.5,2.0,5.0\}$ (worst $\operatorname{Re}\lambda=+4.77$), whereas Theorem~1 pairing ($G=\gamma^{-1}A_{\mathrm{odd}}$) stabilized $3{,}000/3{,}000$ realizations ($0$ unstable, worst $\operatorname{Re}\lambda\le -0.0087$) [Fig.~\ref{fig:fig4}(c)].
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_2d_cavity_and_odd_elasticity.pdf}
+\caption{(a)--(b) Forward vs backward wave fields on a disordered $12\times 12$ lattice with a $3\times 3$ central cavity ($25.62\,\mathrm{dB}$ isolation). (c) Stabilization of $8\times 8$ vector odd-elastic solids: $100\%$ unstable unpaired vs $0/3{,}000$ unstable when paired via Theorem~1.}
+\label{fig:fig4}
+\end{figure*}
+
+\section{Discussion and Limitations}
+Three practical limitations must be noted candidly. First, because $C\succ 0$ is strictly dissipative, forward signal amplitude decays exponentially over long chains (e.g., $\mathrm{fwd}=1.30\times 10^{-13}$ at $N=500$), confining practical transmission devices to $N\lesssim 50$ where forward RMS is $13$--$58\times$ larger than passive chains. Second, velocity-proportional gyroscopic coupling imposes a finite digital control latency bound ($\tau < 0.04$ in normalized time units). Third, all results here are analytical and numerical; experimental realization on robotic active metamaterial platforms~\cite{Brandenbourger2019,Ghatak2020} remains a natural next step.
+
+\bibliographystyle{apsrev4-2}
+\bibliography{refs}
+
+\end{document}

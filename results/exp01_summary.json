@@ -1,0 +1,1896 @@
+{
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "control_params": {
+    "f_max": 0.2,
+    "alpha": 5.0,
+    "gamma": 2.0,
+    "beta": 2.0,
+    "e_ref": 0.15,
+    "w_e": 0.04,
+    "gamma_bar": 1.5
+  },
+  "test0_crosscheck": {
+    "linear_nhse": {
+      "rel_error": 1.0462723362718341e-09,
+      "passed": true
+    },
+    "saturated_nhse": {
+      "rel_error": 9.231464298846633e-10,
+      "passed": true
+    },
+    "energy_regulated_nhse": {
+      "rel_error": 1.4143085449464174e-09,
+      "passed": true
+    },
+    "power_barrier_nhse": {
+      "rel_error": 1.2770837221098804e-09,
+      "passed": true
+    }
+  },
+  "test1_stability": {
+    "OBC": {
+      "10": {
+        "0.2": {
+          "linear_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.00266299152739908
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.00266299152739908
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.00266299152739908
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.00266299152739908
+          }
+        },
+        "0.5": {
+          "linear_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.027537547412274446
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.027501200569167945
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.0273767286315512
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.02093547570856941
+          }
+        },
+        "0.8": {
+          "linear_nhse": {
+            "blown_up": false,
+            "max_abs_u": 1.0175804417287757
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.3876042865514465
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.2897485023949704
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.3397883873777149
+          }
+        },
+        "1.2": {
+          "linear_nhse": {
+            "blown_up": true,
+            "max_abs_u": 10000.0
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.9608339982127841
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.4173279220592166
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.4351045533048786
+          }
+        }
+      },
+      "25": {
+        "0.2": {
+          "linear_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.007026337614636636
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.007026177193365971
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.0070214049573494065
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.0040218288413015465
+          }
+        },
+        "0.5": {
+          "linear_nhse": {
+            "blown_up": false,
+            "max_abs_u": 9.895585977538959
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 1.0677378096110706
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.33452171002636605
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.3790565660028897
+          }
+        },
+        "0.8": {
+          "linear_nhse": {
+            "blown_up": true,
+            "max_abs_u": 10000.0
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 1.617995944857323
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.49161218572746146
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.5040080485778502
+          }
+        },
+        "1.2": {
+          "linear_nhse": {
+            "blown_up": true,
+            "max_abs_u": 10000.0
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 1.568021174079732
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.48696988767818833
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.48183151360299664
+          }
+        }
+      },
+      "50": {
+        "0.2": {
+          "linear_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.07765333763041445
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.07740426066442314
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.07131627476497399
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.024730534138071268
+          }
+        },
+        "0.5": {
+          "linear_nhse": {
+            "blown_up": true,
+            "max_abs_u": 10000.0
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 1.9013741175477699
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.3665616542708163
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.43364039444286706
+          }
+        },
+        "0.8": {
+          "linear_nhse": {
+            "blown_up": true,
+            "max_abs_u": 10000.0
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 1.9882105970412165
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.4943065935206639
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.526292142427142
+          }
+        },
+        "1.2": {
+          "linear_nhse": {
+            "blown_up": true,
+            "max_abs_u": 10000.0
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 2.0305611786726048
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.5372397580942906
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.5396884839194442
+          }
+        }
+      },
+      "100": {
+        "0.2": {
+          "linear_nhse": {
+            "blown_up": false,
+            "max_abs_u": 3.9904978584639847
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 1.6564091795864342
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.26815747313177046
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.2546705866688184
+          }
+        },
+        "0.5": {
+          "linear_nhse": {
+            "blown_up": true,
+            "max_abs_u": 10000.0
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 2.5560851395081934
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.40675405815543936
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.4556871943537624
+          }
+        },
+        "0.8": {
+          "linear_nhse": {
+            "blown_up": true,
+            "max_abs_u": 10000.0
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 2.4195343423928333
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.4763301301184808
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.5251952425888295
+          }
+        },
+        "1.2": {
+          "linear_nhse": {
+            "blown_up": true,
+            "max_abs_u": 10000.0
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 2.357851109422833
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.6062765963666834
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.5914177659996772
+          }
+        }
+      }
+    },
+    "PBC": {
+      "10": {
+        "0.2": {
+          "linear_nhse": {
+            "blown_up": false,
+            "max_abs_u": 1.7403926578877082
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.8574793915657404
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.15309193848998554
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.12365467894722965
+          }
+        },
+        "0.5": {
+          "linear_nhse": {
+            "blown_up": true,
+            "max_abs_u": 10000.0
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 1.4435591359294069
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.3255349090416428
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.4051137592012117
+          }
+        },
+        "0.8": {
+          "linear_nhse": {
+            "blown_up": true,
+            "max_abs_u": 10000.0
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 1.4694422497844193
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.4254597596991422
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.4748110161512631
+          }
+        },
+        "1.2": {
+          "linear_nhse": {
+            "blown_up": true,
+            "max_abs_u": 10000.0
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 1.4903688915499813
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.5211625889408602
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.5222479179607736
+          }
+        }
+      },
+      "25": {
+        "0.2": {
+          "linear_nhse": {
+            "blown_up": false,
+            "max_abs_u": 10.57237995991294
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 1.1029736408899031
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.14895338588465848
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.2235309145015408
+          }
+        },
+        "0.5": {
+          "linear_nhse": {
+            "blown_up": true,
+            "max_abs_u": 10000.0
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 1.300063147751218
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.2902502726345697
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.34244518416000136
+          }
+        },
+        "0.8": {
+          "linear_nhse": {
+            "blown_up": true,
+            "max_abs_u": 10000.0
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 1.30884409631531
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.37006458583376184
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.3978603722808825
+          }
+        },
+        "1.2": {
+          "linear_nhse": {
+            "blown_up": true,
+            "max_abs_u": 10000.0
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 1.311246020085541
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.44761593225473
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.43538343440988025
+          }
+        }
+      },
+      "50": {
+        "0.2": {
+          "linear_nhse": {
+            "blown_up": false,
+            "max_abs_u": 11.042892631967288
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 1.089979282832257
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.18225953147093932
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.22485602006079272
+          }
+        },
+        "0.5": {
+          "linear_nhse": {
+            "blown_up": true,
+            "max_abs_u": 10000.0
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 1.7128165690640496
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.33507915780255154
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.4331035248205629
+          }
+        },
+        "0.8": {
+          "linear_nhse": {
+            "blown_up": true,
+            "max_abs_u": 10000.0
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 1.4502346231550343
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.41720042200712476
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.4967335039174008
+          }
+        },
+        "1.2": {
+          "linear_nhse": {
+            "blown_up": true,
+            "max_abs_u": 10000.0
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 1.4071434580884683
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.5047536447278436
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.5059552442477047
+          }
+        }
+      },
+      "100": {
+        "0.2": {
+          "linear_nhse": {
+            "blown_up": false,
+            "max_abs_u": 6.022414995016328
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 1.105120283659407
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.18208783419618885
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.2297969185064223
+          }
+        },
+        "0.5": {
+          "linear_nhse": {
+            "blown_up": true,
+            "max_abs_u": 10000.0
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 1.5339909943983288
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.34422303099436397
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.4228099611126088
+          }
+        },
+        "0.8": {
+          "linear_nhse": {
+            "blown_up": true,
+            "max_abs_u": 10000.0
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 1.5621420275469613
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.4437944721316836
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.49312213035190305
+          }
+        },
+        "1.2": {
+          "linear_nhse": {
+            "blown_up": true,
+            "max_abs_u": 10000.0
+          },
+          "saturated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 1.5806110935788886
+          },
+          "energy_regulated_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.5471579757356041
+          },
+          "power_barrier_nhse": {
+            "blown_up": false,
+            "max_abs_u": 0.5499148545532998
+          }
+        }
+      }
+    }
+  },
+  "test2_disorder": {
+    "eps_0.6": {
+      "W_0.00": {
+        "linear_nhse": {
+          "n_realizations": 200,
+          "n_stable": 0,
+          "blown_pct": 100.0,
+          "isolation_db": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "rms_fwd": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "rms_bwd": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "thd_pct": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "spurious_pct": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "mean_power_per_cell": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "runtime_s": 7.271937299985439
+        },
+        "saturated_nhse": {
+          "n_realizations": 200,
+          "n_stable": 200,
+          "blown_pct": 0.0,
+          "isolation_db": {
+            "median": 298.2703529946165,
+            "p10": 298.2703529946165,
+            "p90": 298.2703529946165
+          },
+          "rms_fwd": {
+            "median": 0.9638994807008512,
+            "p10": 0.9638994807008512,
+            "p90": 0.9638994807008512
+          },
+          "rms_bwd": {
+            "median": 1.7628916469458163e-16,
+            "p10": 1.7628916469458163e-16,
+            "p90": 1.7628916469458163e-16
+          },
+          "thd_pct": {
+            "median": 0.27072392004627943,
+            "p10": 0.27072392004627943,
+            "p90": 0.27072392004627943
+          },
+          "spurious_pct": {
+            "median": 0.7100593512577826,
+            "p10": 0.7100593512577826,
+            "p90": 0.7100593512577826
+          },
+          "mean_power_per_cell": {
+            "median": 0.14812116966277103,
+            "p10": 0.14812116966277103,
+            "p90": 0.14812116966277103
+          },
+          "runtime_s": 9.038769399980083
+        },
+        "energy_regulated_nhse": {
+          "n_realizations": 200,
+          "n_stable": 200,
+          "blown_pct": 0.0,
+          "isolation_db": {
+            "median": 284.48786056818494,
+            "p10": 284.48786056818494,
+            "p90": 284.48786056818494
+          },
+          "rms_fwd": {
+            "median": 0.19648552594871502,
+            "p10": 0.19648552594871502,
+            "p90": 0.19648552594871502
+          },
+          "rms_bwd": {
+            "median": 1.7202678047366009e-16,
+            "p10": 1.7202678047366009e-16,
+            "p90": 1.7202678047366009e-16
+          },
+          "thd_pct": {
+            "median": 0.860866456470602,
+            "p10": 0.860866456470602,
+            "p90": 0.860866456470602
+          },
+          "spurious_pct": {
+            "median": 0.6960551138680127,
+            "p10": 0.6960551138680127,
+            "p90": 0.6960551138680127
+          },
+          "mean_power_per_cell": {
+            "median": 0.03333144691660023,
+            "p10": 0.03333144691660023,
+            "p90": 0.03333144691660023
+          },
+          "runtime_s": 13.282456199987791
+        },
+        "power_barrier_nhse": {
+          "n_realizations": 200,
+          "n_stable": 200,
+          "blown_pct": 0.0,
+          "isolation_db": {
+            "median": 286.3049484538885,
+            "p10": 286.3049484538885,
+            "p90": 286.3049484538885
+          },
+          "rms_fwd": {
+            "median": 0.21613612604480517,
+            "p10": 0.21613612604480517,
+            "p90": 0.21613612604480517
+          },
+          "rms_bwd": {
+            "median": 4.5875381358456886e-17,
+            "p10": 4.5875381358456886e-17,
+            "p90": 4.5875381358456886e-17
+          },
+          "thd_pct": {
+            "median": 1.5618771153367605,
+            "p10": 1.5618771153367605,
+            "p90": 1.5618771153367605
+          },
+          "spurious_pct": {
+            "median": 0.6968538756408696,
+            "p10": 0.6968538756408696,
+            "p90": 0.6968538756408696
+          },
+          "mean_power_per_cell": {
+            "median": 0.053035208155492994,
+            "p10": 0.053035208155492994,
+            "p90": 0.053035208155492994
+          },
+          "runtime_s": 15.301878900034353
+        }
+      },
+      "W_0.15": {
+        "linear_nhse": {
+          "n_realizations": 200,
+          "n_stable": 0,
+          "blown_pct": 100.0,
+          "isolation_db": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "rms_fwd": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "rms_bwd": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "thd_pct": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "spurious_pct": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "mean_power_per_cell": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "runtime_s": 7.501521199941635
+        },
+        "saturated_nhse": {
+          "n_realizations": 200,
+          "n_stable": 200,
+          "blown_pct": 0.0,
+          "isolation_db": {
+            "median": 298.38830009676417,
+            "p10": 296.8208728657825,
+            "p90": 300.0478401270805
+          },
+          "rms_fwd": {
+            "median": 0.8868228009528542,
+            "p10": 0.7221846203992826,
+            "p90": 1.0799673403782784
+          },
+          "rms_bwd": {
+            "median": 5.416476108306157e-17,
+            "p10": 2.1017503043127458e-17,
+            "p90": 1.2204377286170805e-16
+          },
+          "thd_pct": {
+            "median": 0.2929213042066817,
+            "p10": 0.25976137157918333,
+            "p90": 0.3245873508438396
+          },
+          "spurious_pct": {
+            "median": 0.7060487034949159,
+            "p10": 0.6278837296789225,
+            "p90": 0.790744598703779
+          },
+          "mean_power_per_cell": {
+            "median": 0.1359397347968846,
+            "p10": 0.12677734915485228,
+            "p90": 0.14135888608768443
+          },
+          "runtime_s": 9.077163800015114
+        },
+        "energy_regulated_nhse": {
+          "n_realizations": 200,
+          "n_stable": 200,
+          "blown_pct": 0.0,
+          "isolation_db": {
+            "median": 285.3072111418732,
+            "p10": 284.6489998883651,
+            "p90": 285.8479761194364
+          },
+          "rms_fwd": {
+            "median": 0.19564103106477293,
+            "p10": 0.1822482233526923,
+            "p90": 0.20613385391007785
+          },
+          "rms_bwd": {
+            "median": 5.1809715862388436e-17,
+            "p10": 2.0517429135368865e-17,
+            "p90": 1.2031698220749062e-16
+          },
+          "thd_pct": {
+            "median": 0.8577213567670645,
+            "p10": 0.6315635808350015,
+            "p90": 1.1121696323704164
+          },
+          "spurious_pct": {
+            "median": 0.6961360949431611,
+            "p10": 0.6960144451397777,
+            "p90": 0.6962842012826367
+          },
+          "mean_power_per_cell": {
+            "median": 0.032211778781279024,
+            "p10": 0.03150415858819066,
+            "p90": 0.032794526318754715
+          },
+          "runtime_s": 13.836106100003235
+        },
+        "power_barrier_nhse": {
+          "n_realizations": 200,
+          "n_stable": 200,
+          "blown_pct": 0.0,
+          "isolation_db": {
+            "median": 286.5613994323221,
+            "p10": 285.9843578541232,
+            "p90": 287.1642044776107
+          },
+          "rms_fwd": {
+            "median": 0.2166971271193831,
+            "p10": 0.20273802059365914,
+            "p90": 0.23192029755983654
+          },
+          "rms_bwd": {
+            "median": 1.3834264592060485e-17,
+            "p10": 5.364758618103512e-18,
+            "p90": 3.319765365891997e-17
+          },
+          "thd_pct": {
+            "median": 1.5709948992502567,
+            "p10": 1.212588474776615,
+            "p90": 1.8366997549818098
+          },
+          "spurious_pct": {
+            "median": 0.6968816968354459,
+            "p10": 0.6964786116067061,
+            "p90": 0.6973179624774385
+          },
+          "mean_power_per_cell": {
+            "median": 0.0522563244662112,
+            "p10": 0.050957762218148565,
+            "p90": 0.05328831436000683
+          },
+          "runtime_s": 16.46097960008774
+        }
+      },
+      "W_0.30": {
+        "linear_nhse": {
+          "n_realizations": 200,
+          "n_stable": 0,
+          "blown_pct": 100.0,
+          "isolation_db": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "rms_fwd": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "rms_bwd": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "thd_pct": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "spurious_pct": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "mean_power_per_cell": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "runtime_s": 7.263310400070623
+        },
+        "saturated_nhse": {
+          "n_realizations": 200,
+          "n_stable": 200,
+          "blown_pct": 0.0,
+          "isolation_db": {
+            "median": 297.10678556778015,
+            "p10": 293.57101038254774,
+            "p90": 300.0772880521732
+          },
+          "rms_fwd": {
+            "median": 0.7169673182815091,
+            "p10": 0.4780268158219742,
+            "p90": 1.0121633793383935
+          },
+          "rms_bwd": {
+            "median": 2.560981294300275e-19,
+            "p10": 1.7043661649182602e-20,
+            "p90": 4.477649143844889e-18
+          },
+          "thd_pct": {
+            "median": 0.33834475234335903,
+            "p10": 0.2805674431890085,
+            "p90": 0.41452079659213464
+          },
+          "spurious_pct": {
+            "median": 0.7127928628087595,
+            "p10": 0.6392124456298408,
+            "p90": 0.8157605300691749
+          },
+          "mean_power_per_cell": {
+            "median": 0.10506836432517865,
+            "p10": 0.09073163916827,
+            "p90": 0.11932444829360238
+          },
+          "runtime_s": 8.970741600031033
+        },
+        "energy_regulated_nhse": {
+          "n_realizations": 200,
+          "n_stable": 200,
+          "blown_pct": 0.0,
+          "isolation_db": {
+            "median": 285.66848359189544,
+            "p10": 284.31401940096805,
+            "p90": 286.34383706730335
+          },
+          "rms_fwd": {
+            "median": 0.19229478598796884,
+            "p10": 0.1643327776262361,
+            "p90": 0.20789608799728448
+          },
+          "rms_bwd": {
+            "median": 2.4073499162237736e-19,
+            "p10": 1.6922356643286215e-20,
+            "p90": 4.054437784213725e-18
+          },
+          "thd_pct": {
+            "median": 0.8573384468325442,
+            "p10": 0.469563109358543,
+            "p90": 1.3474244577554015
+          },
+          "spurious_pct": {
+            "median": 0.6961375551187021,
+            "p10": 0.6959001545684402,
+            "p90": 0.6965528866354793
+          },
+          "mean_power_per_cell": {
+            "median": 0.028643953485728152,
+            "p10": 0.027132735302904117,
+            "p90": 0.030404962634895002
+          },
+          "runtime_s": 13.120832200045697
+        },
+        "power_barrier_nhse": {
+          "n_realizations": 200,
+          "n_stable": 200,
+          "blown_pct": 0.0,
+          "isolation_db": {
+            "median": 286.7166701190209,
+            "p10": 285.57395760356127,
+            "p90": 287.8736761598328
+          },
+          "rms_fwd": {
+            "median": 0.21677087754067326,
+            "p10": 0.1900707217007788,
+            "p90": 0.247737705137459
+          },
+          "rms_bwd": {
+            "median": 6.612996096017713e-20,
+            "p10": 3.970118835215633e-21,
+            "p90": 1.2652324847244261e-18
+          },
+          "thd_pct": {
+            "median": 1.518577891034076,
+            "p10": 0.8695545756788292,
+            "p90": 1.99604768116814
+          },
+          "spurious_pct": {
+            "median": 0.6968081392961755,
+            "p10": 0.6960974772098595,
+            "p90": 0.6977086498815152
+          },
+          "mean_power_per_cell": {
+            "median": 0.04930284458254698,
+            "p10": 0.046742064548137646,
+            "p90": 0.051766258866195035
+          },
+          "runtime_s": 15.38680390000809
+        }
+      },
+      "W_0.45": {
+        "linear_nhse": {
+          "n_realizations": 200,
+          "n_stable": 0,
+          "blown_pct": 100.0,
+          "isolation_db": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "rms_fwd": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "rms_bwd": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "thd_pct": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "spurious_pct": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "mean_power_per_cell": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "runtime_s": 7.1773581999586895
+        },
+        "saturated_nhse": {
+          "n_realizations": 200,
+          "n_stable": 200,
+          "blown_pct": 0.0,
+          "isolation_db": {
+            "median": 294.66937899421146,
+            "p10": 288.98606768351,
+            "p90": 298.2459658338329
+          },
+          "rms_fwd": {
+            "median": 0.5413486059361472,
+            "p10": 0.28138704107325735,
+            "p90": 0.8171438058264006
+          },
+          "rms_bwd": {
+            "median": 1.7135179858159165e-24,
+            "p10": 1.6515774925372577e-27,
+            "p90": 1.217554795377301e-21
+          },
+          "thd_pct": {
+            "median": 0.4010919407361867,
+            "p10": 0.23164757529540655,
+            "p90": 0.5716269493985069
+          },
+          "spurious_pct": {
+            "median": 1.2556391714210187,
+            "p10": 0.7018869023032552,
+            "p90": 15.24086116786939
+          },
+          "mean_power_per_cell": {
+            "median": 0.0708399071054219,
+            "p10": 0.054324622718796636,
+            "p90": 0.09326644774896761
+          },
+          "runtime_s": 8.945385500090197
+        },
+        "energy_regulated_nhse": {
+          "n_realizations": 200,
+          "n_stable": 200,
+          "blown_pct": 0.0,
+          "isolation_db": {
+            "median": 285.23093114699225,
+            "p10": 282.73451803582503,
+            "p90": 286.23525673568895
+          },
+          "rms_fwd": {
+            "median": 0.18261949501260694,
+            "p10": 0.13700168605000612,
+            "p90": 0.20500438139675656
+          },
+          "rms_bwd": {
+            "median": 1.421501796010267e-24,
+            "p10": 1.0364743561734129e-27,
+            "p90": 1.1481558817425685e-21
+          },
+          "thd_pct": {
+            "median": 0.8538851544964018,
+            "p10": 0.3048234294057715,
+            "p90": 1.5281285586123703
+          },
+          "spurious_pct": {
+            "median": 0.6961891784846272,
+            "p10": 0.6952379458705524,
+            "p90": 0.7102950831535189
+          },
+          "mean_power_per_cell": {
+            "median": 0.023522268817279694,
+            "p10": 0.020708635636555568,
+            "p90": 0.0263018678476785
+          },
+          "runtime_s": 13.39117570000235
+        },
+        "power_barrier_nhse": {
+          "n_realizations": 200,
+          "n_stable": 200,
+          "blown_pct": 0.0,
+          "isolation_db": {
+            "median": 286.9228999672242,
+            "p10": 284.7840260446301,
+            "p90": 288.3627913762126
+          },
+          "rms_fwd": {
+            "median": 0.22189411503389295,
+            "p10": 0.1734611597262188,
+            "p90": 0.2619028582382982
+          },
+          "rms_bwd": {
+            "median": 2.2892935957537584e-25,
+            "p10": 1.8337007464262556e-28,
+            "p90": 2.1033236420240657e-22
+          },
+          "thd_pct": {
+            "median": 1.3500877840359755,
+            "p10": 0.47866285168741624,
+            "p90": 2.019227492030061
+          },
+          "spurious_pct": {
+            "median": 0.6968518878519432,
+            "p10": 0.6948939638757976,
+            "p90": 0.7019733971200852
+          },
+          "mean_power_per_cell": {
+            "median": 0.044034323788486304,
+            "p10": 0.03949877299635609,
+            "p90": 0.04806952356396875
+          },
+          "runtime_s": 15.71216260001529
+        }
+      }
+    },
+    "eps_1.1": {
+      "W_0.00": {
+        "linear_nhse": {
+          "n_realizations": 200,
+          "n_stable": 0,
+          "blown_pct": 100.0,
+          "isolation_db": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "rms_fwd": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "rms_bwd": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "thd_pct": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "spurious_pct": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "mean_power_per_cell": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "runtime_s": 7.07632879994344
+        },
+        "saturated_nhse": {
+          "n_realizations": 200,
+          "n_stable": 200,
+          "blown_pct": 0.0,
+          "isolation_db": {
+            "median": 299.78047264324863,
+            "p10": 299.78047264324863,
+            "p90": 299.78047264324863
+          },
+          "rms_fwd": {
+            "median": 0.9765861375722104,
+            "p10": 0.9765861375722104,
+            "p90": 0.9765861375722104
+          },
+          "rms_bwd": {
+            "median": 1.582950467210607e-18,
+            "p10": 1.582950467210607e-18,
+            "p90": 1.582950467210607e-18
+          },
+          "thd_pct": {
+            "median": 0.28124419940018147,
+            "p10": 0.28124419940018147,
+            "p90": 0.28124419940018147
+          },
+          "spurious_pct": {
+            "median": 0.7176930899475434,
+            "p10": 0.7176930899475434,
+            "p90": 0.7176930899475434
+          },
+          "mean_power_per_cell": {
+            "median": 0.16543081643557406,
+            "p10": 0.16543081643557406,
+            "p90": 0.16543081643557406
+          },
+          "runtime_s": 9.648557799984701
+        },
+        "energy_regulated_nhse": {
+          "n_realizations": 200,
+          "n_stable": 200,
+          "blown_pct": 0.0,
+          "isolation_db": {
+            "median": 287.73238180951125,
+            "p10": 287.73238180951125,
+            "p90": 287.73238180951125
+          },
+          "rms_fwd": {
+            "median": 0.24443854353711272,
+            "p10": 0.24443854353711272,
+            "p90": 0.24443854353711272
+          },
+          "rms_bwd": {
+            "median": 3.576762662919875e-18,
+            "p10": 3.576762662919875e-18,
+            "p90": 3.576762662919875e-18
+          },
+          "thd_pct": {
+            "median": 1.4735861104861863,
+            "p10": 1.4735861104861863,
+            "p90": 1.4735861104861863
+          },
+          "spurious_pct": {
+            "median": 0.6965471223115893,
+            "p10": 0.6965471223115893,
+            "p90": 0.6965471223115893
+          },
+          "mean_power_per_cell": {
+            "median": 0.0919319456078427,
+            "p10": 0.0919319456078427,
+            "p90": 0.0919319456078427
+          },
+          "runtime_s": 14.45999640005175
+        },
+        "power_barrier_nhse": {
+          "n_realizations": 200,
+          "n_stable": 200,
+          "blown_pct": 0.0,
+          "isolation_db": {
+            "median": 287.3657644208732,
+            "p10": 287.3657644208732,
+            "p90": 287.3657644208732
+          },
+          "rms_fwd": {
+            "median": 0.23352810343876348,
+            "p10": 0.23352810343876348,
+            "p90": 0.23352810343876348
+          },
+          "rms_bwd": {
+            "median": 1.1728039434214577e-19,
+            "p10": 1.1728039434214577e-19,
+            "p90": 1.1728039434214577e-19
+          },
+          "thd_pct": {
+            "median": 2.832581079648042,
+            "p10": 2.832581079648042,
+            "p90": 2.832581079648042
+          },
+          "spurious_pct": {
+            "median": 0.6986374595915662,
+            "p10": 0.6986374595915662,
+            "p90": 0.6986374595915662
+          },
+          "mean_power_per_cell": {
+            "median": 0.09930711728681545,
+            "p10": 0.09930711728681545,
+            "p90": 0.09930711728681545
+          },
+          "runtime_s": 16.44065300002694
+        }
+      },
+      "W_0.15": {
+        "linear_nhse": {
+          "n_realizations": 200,
+          "n_stable": 0,
+          "blown_pct": 100.0,
+          "isolation_db": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "rms_fwd": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "rms_bwd": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "thd_pct": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "spurious_pct": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "mean_power_per_cell": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "runtime_s": 7.28788680001162
+        },
+        "saturated_nhse": {
+          "n_realizations": 200,
+          "n_stable": 200,
+          "blown_pct": 0.0,
+          "isolation_db": {
+            "median": 299.07889895099066,
+            "p10": 297.538070939701,
+            "p90": 300.83484813211044
+          },
+          "rms_fwd": {
+            "median": 0.9018987366045068,
+            "p10": 0.7531882711263986,
+            "p90": 1.1008873967261645
+          },
+          "rms_bwd": {
+            "median": 1.5426850967953694e-24,
+            "p10": 2.3400481491156936e-29,
+            "p90": 6.225019297088852e-20
+          },
+          "thd_pct": {
+            "median": 0.30544406589091116,
+            "p10": 0.2700456401827305,
+            "p90": 0.345017672079732
+          },
+          "spurious_pct": {
+            "median": 0.7423039157095117,
+            "p10": 0.5633072897032896,
+            "p90": 1.1784235178515938
+          },
+          "mean_power_per_cell": {
+            "median": 0.152965714790867,
+            "p10": 0.1460625321286903,
+            "p90": 0.15832312956690392
+          },
+          "runtime_s": 9.334025299991481
+        },
+        "energy_regulated_nhse": {
+          "n_realizations": 200,
+          "n_stable": 200,
+          "blown_pct": 0.0,
+          "isolation_db": {
+            "median": 287.76173375231167,
+            "p10": 287.3355890851961,
+            "p90": 288.04732191917276
+          },
+          "rms_fwd": {
+            "median": 0.24439183556331862,
+            "p10": 0.23358148456351188,
+            "p90": 0.2525740855812422
+          },
+          "rms_bwd": {
+            "median": 2.078391114302314e-24,
+            "p10": 2.1082811642665066e-29,
+            "p90": 1.4640044207431343e-19
+          },
+          "thd_pct": {
+            "median": 1.4984226514892738,
+            "p10": 1.1767244109541828,
+            "p90": 1.7948754757345082
+          },
+          "spurious_pct": {
+            "median": 0.6965321541784759,
+            "p10": 0.6959734129372553,
+            "p90": 0.6968844664316626
+          },
+          "mean_power_per_cell": {
+            "median": 0.09016907116402091,
+            "p10": 0.08883662005958923,
+            "p90": 0.09152185865249615
+          },
+          "runtime_s": 13.546643000096083
+        },
+        "power_barrier_nhse": {
+          "n_realizations": 200,
+          "n_stable": 200,
+          "blown_pct": 0.0,
+          "isolation_db": {
+            "median": 287.4963889214821,
+            "p10": 286.86924714185557,
+            "p90": 288.0081076442064
+          },
+          "rms_fwd": {
+            "median": 0.2370394820333519,
+            "p10": 0.22052906522817864,
+            "p90": 0.25142323426536745
+          },
+          "rms_bwd": {
+            "median": 9.997744543474245e-26,
+            "p10": 8.873434455763412e-31,
+            "p90": 4.2732096577482405e-21
+          },
+          "thd_pct": {
+            "median": 2.7893129375287,
+            "p10": 2.4557224822144916,
+            "p90": 3.1319424582332847
+          },
+          "spurious_pct": {
+            "median": 0.7001892748743381,
+            "p10": 0.6829446094356624,
+            "p90": 0.7314877400792892
+          },
+          "mean_power_per_cell": {
+            "median": 0.09868998307192414,
+            "p10": 0.09674426906593399,
+            "p90": 0.10053270573174866
+          },
+          "runtime_s": 16.357608999940567
+        }
+      },
+      "W_0.30": {
+        "linear_nhse": {
+          "n_realizations": 200,
+          "n_stable": 0,
+          "blown_pct": 100.0,
+          "isolation_db": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "rms_fwd": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "rms_bwd": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "thd_pct": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "spurious_pct": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "mean_power_per_cell": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "runtime_s": 7.095190600026399
+        },
+        "saturated_nhse": {
+          "n_realizations": 200,
+          "n_stable": 200,
+          "blown_pct": 0.0,
+          "isolation_db": {
+            "median": 293.6876451658768,
+            "p10": 217.68714021006335,
+            "p90": 299.66809614214804
+          },
+          "rms_fwd": {
+            "median": 0.7468251041310106,
+            "p10": 0.4902632110271996,
+            "p90": 1.0627919921340128
+          },
+          "rms_bwd": {
+            "median": 7.872410578017303e-17,
+            "p10": 1.375283036742044e-22,
+            "p90": 1.0502409473186311e-11
+          },
+          "thd_pct": {
+            "median": 0.36770169355874494,
+            "p10": 0.2849307221281548,
+            "p90": 0.49792781052390395
+          },
+          "spurious_pct": {
+            "median": 0.9645453536656838,
+            "p10": 0.6482094324422453,
+            "p90": 40.28711988621889
+          },
+          "mean_power_per_cell": {
+            "median": 0.1247473391057845,
+            "p10": 0.11342192484284039,
+            "p90": 0.14102629497118516
+          },
+          "runtime_s": 9.266219199984334
+        },
+        "energy_regulated_nhse": {
+          "n_realizations": 200,
+          "n_stable": 200,
+          "blown_pct": 0.0,
+          "isolation_db": {
+            "median": 286.2355379603587,
+            "p10": 202.93664842606643,
+            "p90": 288.0496791500145
+          },
+          "rms_fwd": {
+            "median": 0.24174114311014233,
+            "p10": 0.2221274220750164,
+            "p90": 0.2640649218782529
+          },
+          "rms_bwd": {
+            "median": 1.1486511894027768e-16,
+            "p10": 2.529807497598358e-22,
+            "p90": 1.6643637747880212e-11
+          },
+          "thd_pct": {
+            "median": 1.3694330437320028,
+            "p10": 0.8888186681685707,
+            "p90": 2.166726004317241
+          },
+          "spurious_pct": {
+            "median": 0.6965691748010496,
+            "p10": 0.6941377288178965,
+            "p90": 24.151605383294193
+          },
+          "mean_power_per_cell": {
+            "median": 0.08618301358315958,
+            "p10": 0.08269343749889353,
+            "p90": 0.09173304099092723
+          },
+          "runtime_s": 13.489128099987283
+        },
+        "power_barrier_nhse": {
+          "n_realizations": 200,
+          "n_stable": 200,
+          "blown_pct": 0.0,
+          "isolation_db": {
+            "median": 286.6724428008948,
+            "p10": 232.0709469857665,
+            "p90": 288.4553233828101
+          },
+          "rms_fwd": {
+            "median": 0.23478737157839533,
+            "p10": 0.20983855698400122,
+            "p90": 0.27391250812528795
+          },
+          "rms_bwd": {
+            "median": 5.136797182266895e-18,
+            "p10": 9.606269190883862e-24,
+            "p90": 5.357922709244374e-13
+          },
+          "thd_pct": {
+            "median": 2.697323891365539,
+            "p10": 1.1625532171385198,
+            "p90": 3.344188526853793
+          },
+          "spurious_pct": {
+            "median": 0.7004260299756822,
+            "p10": 0.6854515041717599,
+            "p90": 47.380530307741054
+          },
+          "mean_power_per_cell": {
+            "median": 0.09775722434438189,
+            "p10": 0.09337345993962726,
+            "p90": 0.10299992904174289
+          },
+          "runtime_s": 16.65508629998658
+        }
+      },
+      "W_0.45": {
+        "linear_nhse": {
+          "n_realizations": 200,
+          "n_stable": 0,
+          "blown_pct": 100.0,
+          "isolation_db": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "rms_fwd": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "rms_bwd": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "thd_pct": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "spurious_pct": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "mean_power_per_cell": {
+            "median": null,
+            "p10": null,
+            "p90": null
+          },
+          "runtime_s": 7.216717999894172
+        },
+        "saturated_nhse": {
+          "n_realizations": 200,
+          "n_stable": 200,
+          "blown_pct": 0.0,
+          "isolation_db": {
+            "median": 197.35906672192414,
+            "p10": 93.88972597454409,
+            "p90": 294.1268935843268
+          },
+          "rms_fwd": {
+            "median": 0.6665184997315372,
+            "p10": 0.3488856961084121,
+            "p90": 1.2608624536948685
+          },
+          "rms_bwd": {
+            "median": 6.223959418215257e-11,
+            "p10": 1.0054503851837011e-16,
+            "p90": 9.058121069250583e-06
+          },
+          "thd_pct": {
+            "median": 0.487918800269564,
+            "p10": 0.2959638800431203,
+            "p90": 2.289132364774929
+          },
+          "spurious_pct": {
+            "median": 10.492971294555828,
+            "p10": 0.9061964137180497,
+            "p90": 3979.907932299773
+          },
+          "mean_power_per_cell": {
+            "median": 0.10080575045281144,
+            "p10": 0.08062589190193753,
+            "p90": 0.12112119827674886
+          },
+          "runtime_s": 8.892007899936289
+        },
+        "energy_regulated_nhse": {
+          "n_realizations": 200,
+          "n_stable": 200,
+          "blown_pct": 0.0,
+          "isolation_db": {
+            "median": 188.0004749160509,
+            "p10": 85.51792203746082,
+            "p90": 286.3932228541089
+          },
+          "rms_fwd": {
+            "median": 0.24238829363727282,
+            "p10": 0.20393013596268267,
+            "p90": 0.314118361698936
+          },
+          "rms_bwd": {
+            "median": 9.512182992787302e-11,
+            "p10": 9.863432675645201e-17,
+            "p90": 1.145058290917718e-05
+          },
+          "thd_pct": {
+            "median": 1.2190638847719821,
+            "p10": 0.4639395519333313,
+            "p90": 2.4870742562535346
+          },
+          "spurious_pct": {
+            "median": 0.6969913004963887,
+            "p10": 0.6952288973973175,
+            "p90": 432.30691317224716
+          },
+          "mean_power_per_cell": {
+            "median": 0.08044982533283307,
+            "p10": 0.07466067446471117,
+            "p90": 0.09580548784018808
+          },
+          "runtime_s": 13.560794899938628
+        },
+        "power_barrier_nhse": {
+          "n_realizations": 200,
+          "n_stable": 200,
+          "blown_pct": 0.0,
+          "isolation_db": {
+            "median": 207.5590895438322,
+            "p10": 110.35650524779854,
+            "p90": 287.0482580169664
+          },
+          "rms_fwd": {
+            "median": 0.2386824154757342,
+            "p10": 0.20334703848830094,
+            "p90": 0.31847794584375655
+          },
+          "rms_bwd": {
+            "median": 1.11552779739132e-11,
+            "p10": 9.128548266095724e-18,
+            "p90": 8.645077350672938e-07
+          },
+          "thd_pct": {
+            "median": 2.4689667905949815,
+            "p10": 0.43992493871997934,
+            "p90": 3.6731470737641105
+          },
+          "spurious_pct": {
+            "median": 0.7025695012853614,
+            "p10": 0.6959960298912228,
+            "p90": 553.1174136973175
+          },
+          "mean_power_per_cell": {
+            "median": 0.09684087070945559,
+            "p10": 0.08973034946933216,
+            "p90": 0.10362235500729385
+          },
+          "runtime_s": 17.12883930001408
+        }
+      }
+    }
+  },
+  "test3_self_oscillation": {
+    "eps_0.6": {
+      "W_0.00": {
+        "linear_nhse": {
+          "blown_pct": 100.0,
+          "ss_rms_median": null,
+          "ss_rms_max": null
+        },
+        "saturated_nhse": {
+          "blown_pct": 0.0,
+          "ss_rms_median": 0.44594671197369906,
+          "ss_rms_max": 1.0339564226698628
+        },
+        "energy_regulated_nhse": {
+          "blown_pct": 0.0,
+          "ss_rms_median": 0.10729009664955999,
+          "ss_rms_max": 0.3073697795020952
+        },
+        "power_barrier_nhse": {
+          "blown_pct": 0.0,
+          "ss_rms_median": 0.14374162652885436,
+          "ss_rms_max": 0.2922091576240072
+        }
+      },
+      "W_0.30": {
+        "linear_nhse": {
+          "blown_pct": 100.0,
+          "ss_rms_median": null,
+          "ss_rms_max": null
+        },
+        "saturated_nhse": {
+          "blown_pct": 0.0,
+          "ss_rms_median": 0.8233741576444542,
+          "ss_rms_max": 1.3223058811680652
+        },
+        "energy_regulated_nhse": {
+          "blown_pct": 0.0,
+          "ss_rms_median": 0.2519248816619086,
+          "ss_rms_max": 0.3057515990600689
+        },
+        "power_barrier_nhse": {
+          "blown_pct": 0.0,
+          "ss_rms_median": 0.2610453395575182,
+          "ss_rms_max": 0.31789954407909216
+        }
+      }
+    },
+    "eps_1.1": {
+      "W_0.00": {
+        "linear_nhse": {
+          "blown_pct": 100.0,
+          "ss_rms_median": null,
+          "ss_rms_max": null
+        },
+        "saturated_nhse": {
+          "blown_pct": 0.0,
+          "ss_rms_median": 1.007036146768237,
+          "ss_rms_max": 1.011130472264114
+        },
+        "energy_regulated_nhse": {
+          "blown_pct": 0.0,
+          "ss_rms_median": 0.24775793473288532,
+          "ss_rms_max": 0.24826346202009475
+        },
+        "power_barrier_nhse": {
+          "blown_pct": 0.0,
+          "ss_rms_median": 0.2367884813918331,
+          "ss_rms_max": 0.237201258220215
+        }
+      },
+      "W_0.30": {
+        "linear_nhse": {
+          "blown_pct": 100.0,
+          "ss_rms_median": null,
+          "ss_rms_max": null
+        },
+        "saturated_nhse": {
+          "blown_pct": 0.0,
+          "ss_rms_median": 0.7717018415202693,
+          "ss_rms_max": 1.3843345736085413
+        },
+        "energy_regulated_nhse": {
+          "blown_pct": 0.0,
+          "ss_rms_median": 0.24940117590367672,
+          "ss_rms_max": 0.3436416751832441
+        },
+        "power_barrier_nhse": {
+          "blown_pct": 0.0,
+          "ss_rms_median": 0.23776011277190806,
+          "ss_rms_max": 0.303911340720737
+        }
+      }
+    }
+  }
+}
