@@ -1,36 +1,104 @@
-# Decentralized Nonlinear Control of Disordered Non-Hermitian Mechanical Metamaterials (GAP #3)
+# Global Lyapunov Stabilization and Exact Unidirectional Isolation Bounds in Disordered Active Non-Reciprocal and Odd-Elastic Metamaterials
 
-## Research Objective
-Investigate strictly **decentralized** (local-information-only) nonlinear feedback control laws for active non-Hermitian mechanical lattices exhibiting the Non-Hermitian Skin Effect (NHSE) / odd-elastic-like non-reciprocal coupling. Specifically:
-1. Eliminate explosive temporal instabilities across arbitrary chain lengths $N$, boundary conditions (`OBC` and `PBC`), and strong non-reciprocity ($\varepsilon > k$).
-2. Preserve unidirectional wave transmission and isolation under strong structural disorder ($W \in [0, 0.45]$).
-3. Quantify fundamental trade-offs between **Isolation (dB)**, **Global Boundedness**, **Total Harmonic Distortion (THD)**, **Autonomous Self-Oscillation**, and **Active Power Consumption**.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24557341.svg)](https://doi.org/10.5281/zenodo.24557341)
 
-## 5 Scientific Integrity Rules
-1. **No fake hype / no hiding failures:** Report negative results, trade-offs, and solver issues transparently.
-2. **Mandatory Prior-Art Audit:** Separate established literature from genuinely new contributions.
-3. **Clear attribution:** Never claim existing phenomena as newly discovered.
-4. **Independent Verification:** Cross-check GPU RK4 against CPU SciPy `DOP853` (`rtol=1e-9, atol=1e-11`) before trusting any simulation.
-5. **Explicit Limitations:** Clearly state simulation assumptions, parameter choices, and experimental validation requirements.
+**Author:** Mukhammad Sadiev  
+**Affiliation:** Mechatronics and Robotics, Faculty of Oil and Gas Technologies, Tashkent Institute of Chemical Technology, Tashkent, Uzbekistan  
+**Preprint (Zenodo):** https://doi.org/10.5281/zenodo.24557341
 
-## Governing Equations
-For a 1D chain of $N$ oscillators ($i = 0, \dots, N-1$) with masses $m_i$, damping $c_i$, on-site stiffness $k_{0,i}$, bond stiffness $k_i$ connecting $i$ and $i+1$, and active non-reciprocal coupling $\varepsilon_i$:
+---
 
-$$m_i \ddot{u}_i = F_i^{\text{pass}} + F_i^{\text{act}} - g_i^{\text{nl}} + F_i^{\text{ext}}(t)$$
+## Overview
 
-where:
-- **Passive backbone force:**
-  $$F_i^{\text{pass}} = -k_{0,i} u_i + k_i (u_{i+1} - u_i) + k_{i-1} (u_{i-1} - u_i) - c_i \dot{u}_i$$
-- **Linear non-reciprocal active force (amplifying $0 \to N-1$):**
-  $$F_i^{\text{act,lin}} = -\varepsilon_i (u_{i+1} - u_i) + \varepsilon_{i-1} (u_{i-1} - u_i)$$
-- **Strictly local cell energy:**
-  $$E_i^{\text{loc}} = \frac{1}{2} m_i \dot{u}_i^2 + \frac{1}{2} k_{0,i} u_i^2 + \frac{1}{4} k_{i-1}(u_i - u_{i-1})^2 + \frac{1}{4} k_i(u_{i+1} - u_i)^2$$
+Active non-reciprocal mechanical lattices and odd-elastic solids break Maxwell–Betti reciprocity to achieve unidirectional wave transport and topological skin localization, yet routinely suffer from explosive temporal instabilities, disorder sensitivity, and parasitic self-oscillations under naive amplitude limiting.
 
-### Benchmark Models (All Decentralized)
-1. `linear_nhse`: $F_i^{\text{act}} = F_i^{\text{act,lin}}$, $g_i^{\text{nl}} = 0$.
-2. `saturated_nhse`: $F_i^{\text{act}} = F_{\max} \tanh(F_i^{\text{act,lin}} / F_{\max})$, $g_i^{\text{nl}} = 0$.
-3. `energy_regulated_nhse` (Candidate A):
-   $$F_i^{\text{act}} = \frac{F_i^{\text{act,lin}}}{1 + \alpha E_i^{\text{loc}}}, \quad g_i^{\text{nl}} = \gamma \dot{u}_i^3 + \beta E_i^{\text{loc}} \dot{u}_i$$
-4. `power_barrier_nhse` (Candidate B):
-   $$\sigma(E_i^{\text{loc}}) = \frac{1}{2}\left(1 - \tanh\!\left(\frac{E_i^{\text{loc}} - E_{\text{ref}}}{w_E}\right)\right)$$
-   $$F_i^{\text{act}} = \sigma(E_i^{\text{loc}}) F_i^{\text{act,lin}}, \quad g_i^{\text{nl}} = \gamma_{\text{bar}} \, \text{softplus}\!\left(\frac{E_i^{\text{loc}} - E_{\text{ref}}}{w_E}\right) \dot{u}_i$$
+This repository contains the complete analytical manuscript (`REVTeX4-2`), exact `SymPy` symbolic proofs, GPU/CPU simulation scripts, and verification outputs showing that pairing any skew-symmetric gyroscopic velocity coupling $G = -G^T$ with proportional non-reciprocal stiffness $A = \gamma G$ on an arbitrary network
+
+$$M\ddot{u} + (C+G)\dot{u} + (K_{\mathrm{sym}} + A)u = f^{\mathrm{ext}}(t) - h_{\mathrm{nl}}(\dot{u} + \gamma u)$$
+
+guarantees global exponential and input-to-state stability (ISS) whenever $0 < \gamma \le \lambda_{\min}(M^{-1/2} C M^{-1/2})$, uniformly in system size $N$, boundary conditions, disorder, and coupling strength $\|G\|$.
+
+---
+
+## Verified Key Findings
+
+- **Naive Nonlinear Bounding Failure (`exp01`):** Purely local saturation, energy-regulated gain reduction, and power-barrier gating eliminate linear blow-up (`0.0%`) in $N=40$ open chains, but leave sustained autonomous zero-drive limit cycles (`median RMS = 0.252–0.823` at $\varepsilon/k = 0.6$, $W = 0.30$) and strong out-of-band spurious spectra under disorder.
+- **Theorem 1 — Graph-General Lyapunov & ISS Theorem (`SymPy` residual `0`):** Proportional pairing $A = \gamma G$ cancels every $G$-dependent term identically in the quadratic Lyapunov functional $V_2(u,\dot{u})$. Strictly site-local damping matching ($c_i^{\mathrm{eff}} = \max(c_i, (1+\delta)\gamma m_i)$) satisfies Theorem 1 using local parameters only.
+- **Theorem 2 — Sharp Periodic-Ring Phase Boundary (`SymPy` + `20/20` Hopf check):** On uniform 1D rings, $\gamma \le c/m$ is both necessary and sufficient for $g$-independent stability, with exact closed-form Hopf threshold $|g| > g_{\mathrm{crit}}(q) = \frac{\sqrt{m}\,\Omega_0(q)}{2|\sin q|\sqrt{r(r-1)}}$ for $r = m\gamma/c > 1$.
+- **Theorem 3 — Exact Disordered Isolation Law & $\operatorname{arsinh}$ Bound:** On-site mass, pinning, and damping disorder cancel identically in the forward-to-backward Green's function ratio (matching exact matrix FRF to `3.13e-13 dB` across `3,200` disordered $40$-site chains at $W=0.45$):
+  - Pure gyroscopic coupling ($\gamma = 0$) yields identically zero isolation ($\mathcal{I}(\omega) \equiv 0\text{ dB}$).
+  - Each bond is uniquely maximized at $g_{\mathrm{opt},i}(\omega) = k_i / \sqrt{\gamma^2 + \omega^2}$ with universal ceiling $\frac{20}{\ln 10}\operatorname{arsinh}(\gamma/\omega)\,\mathrm{dB}$ and first-order immunity to bond-stiffness disorder.
+- **Minimal $N=3$ Counterexamples (`40,000` adversarial chains):** Naive heterogeneous ratios $\gamma_i = 0.95 c_i/m_i$ without damping matching fail in `58/5,000` to `2,915/5,000` cases (`bond_local_skew` and `site_local_G_Gamma`), whereas uniform exact-boundary and local damping-matched laws yield `0/40,000` unstable networks.
+- **Large-Scale, Delay, Noise, and 2D Odd-Elastic Solids (`exp04`):**
+  - `0/100,000` unstable disordered chains ($N \in \{10, 20, 40, 80\}$, OBC and PBC).
+  - Sparse FRF scaling up to $N = 500$ reaches `705.81 dB` isolation (matching Theorem 3 to `2.27e-13 dB`).
+  - Actuator loop time-delay margin: `0%` blow-up up to $\tau = 0.040\text{ s}$, `100%` blow-up for $\tau \ge 0.080\text{ s}$; sensor noise up to $\sigma = 2\times 10^{-2}$ yields `0%` blow-up (ISS).
+  - 2D $12\times 12$ cavity routing achieves `25.62 dB` median isolation vs. `0.96 dB` (gyro-only).
+  - Disordered 2D vector odd-elastic solids ($8\times 8$, $128$ DoFs): `1,000/1,000` unstable unpaired vs. `0/3,000` unstable when paired via Theorem 1 ($G = \gamma^{-1}A_{\mathrm{odd}}$).
+
+---
+
+## Quick Verification & Reproducibility
+
+```bash
+pip install -r requirements.txt
+
+# Fast verification (~15 s): re-runs SymPy proofs, rebuilds paper figures, checks JSON metrics & LaTeX
+python reproduce_all.py --verify-fast
+
+# Full end-to-end GPU/CPU suite (cross-checked against SciPy DOP853)
+python reproduce_all.py --full
+```
+
+---
+
+## Repository Structure
+
+```text
+├── paper/
+│   ├── main.tex                  # REVTeX4-2 manuscript
+│   ├── refs.bib                  # BibTeX references (12 verified citations)
+│   ├── make_paper_figures.py     # Publication figure generator (PDF + PNG)
+│   ├── REFEREE_AUDIT.md          # Anticipated referee questions & responses
+│   └── figures/                  # Generated vector PDF and PNG figures
+├── proofs/
+│   ├── phase3_symbolic_proofs.py # SymPy exact proofs + 40,000-network adversarial hunt
+│   └── THEOREMS.md               # Formal theorem statements & proof notes
+├── experiments/
+│   ├── exp01_baseline_and_candidates.py
+│   ├── exp02_phase2_1_zero_self_oscillation.py
+│   ├── exp03_phase2_2_bandwidth_and_local_gamma.py
+│   └── exp04_phase4_stress_and_2d.py
+├── src/
+│   ├── models.py                 # Phase 1 nonlinear NHSE models & RK4/DOP853 solvers
+│   ├── models_phase2.py          # Gyroscopic-Lyapunov models, exact FRF & eigensolvers
+│   └── metrics.py                # Isolation, THD, spurious spectral ratio, active power
+├── docs/
+│   ├── PRIOR_ART_AUDIT.md        # 13-paper comparison & primary-source check (arXiv:2507.23761)
+│   └── SUBMISSION_AND_OUTREACH.md
+├── results/                      # Verified JSON metrics and overview plots
+├── reproduce_all.py
+├── ROADMAP.md
+└── requirements.txt
+```
+
+---
+
+## Scope & Limitations
+
+All results in this project are **analytical and computational**. Because dissipative matrices $C \succ 0$ attenuate forward waves exponentially over very long chains (e.g., $N = 500$), practical active isolation devices target moderate chain lengths ($N \lesssim 50$). Finite digital control latency requires $\tau < 0.04$ in normalized time units, and hardware validation on robotic active metamaterial platforms remains natural future work.
+
+---
+
+## Citation
+
+```bibtex
+@misc{sadiev2026lyapunov,
+  author       = {Sadiev, Mukhammad},
+  title        = {Global Lyapunov Stabilization and Exact Unidirectional Isolation Bounds in Disordered Active Non-Reciprocal and Odd-Elastic Metamaterials},
+  year         = {2026},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.24557341},
+  url          = {https://doi.org/10.5281/zenodo.24557341}
+}
+```

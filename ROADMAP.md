@@ -53,6 +53,7 @@
   - **Gate 6:** ✅ **O‘TDI** (`reproduce_all.py --verify-fast`: 12/12 iqtibos, 4/4 grafik, SymPy isbotlar va 5 ta JSON baza 100% tasdiqlandi; eslatma: kompyuterda `pdflatex` bo‘lmagani uchun yakuniy PDF kompilyatsiyasi Overleaf/TeX Live da qilinadi).
 
 - [/] **Faza 7 — `arXiv` va Eksperimental Hamkorlik (Nuqta B)**
-  - [x] **Faza 7.1 (Qadoqlash va aloqa hujjatlari):** `.gitignore`, `docs/SUBMISSION_AND_OUTREACH.md` (5 qadamli Nuqta B nazorat ro‘yxati + 3 ta halol murojaat shabloni) va `paper/overleaf_arxiv_bundle.zip` (`main.tex`, `refs.bib`, `figures/fig1..fig4.pdf`) yaratildi va tekshirildi.
-  - [ ] **Faza 7.2 (Tashqi yakunlash — foydalanuvchi harakati):** `[Author Name]`/`[University Name]` maydonlarini to‘ldirish, Overleaf’da PDF kompilyatsiya qilish, `arXiv:2507.23761` to‘liq matnini solishtirish, arXiv/jurnalga topshirish va laboratoriya xatlarini yuborish.
-  - **Gate 7:** Rasmiy preprint joylash va aktiv metamaterial laboratoriyalariga taklif yuborish.
+  - [x] **Faza 7.1 (Qadoqlash va birlamchi audit):** `.gitignore`, `docs/SUBMISSION_AND_OUTREACH.md`, `paper/overleaf_arxiv_bundle.zip` (`main.tex` layout tuzatilgan), `arXiv:2507.23761` birlamchi LaTeX manba auditi va professional `README.md` yakunlandi.
+  - [x] **Faza 7.2 (Rasmiy Zenodo Preprint DOI):** Overleaf PDF kompilyatsiya qilindi va rasmiy DOI nashr etildi — [`https://doi.org/10.5281/zenodo.24557341`](https://doi.org/10.5281/zenodo.24557341).
+  - [ ] **Faza 7.3 (Maksimal yakunlash — foydalanuvchi harakati):** `git push -u origin main`, `arXiv` (`physics.app-ph` / `cond-mat.soft`) endorsement so‘rovi va *Physical Review E* (*Traditional \$0*) jurnaliga topshirish.
+  - **Gate 7:** Rasmiy preprint (`Zenodo` + `arXiv`) va *Physical Review E* ga topshirish.
